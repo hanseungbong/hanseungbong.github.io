@@ -1,129 +1,404 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>홍길동 | 의학통계학 연구자</title>
-  <style>
-    :root {
-      --bg: #ffffff; --surface: #f4f7f8; --text: #1b2a30; --muted: #5b6b72;
-      --brand: #1f6f78; --accent: #e37400; --line: #dde5e8;
-    }
-    [data-theme="dark"] {
-      --bg: #0f1a1e; --surface: #17262c; --text: #e8f0f2; --muted: #9fb2b8;
-      --brand: #5cc8d2; --accent: #ffb454; --line: #26383f;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
-           background: var(--bg); color: var(--text); line-height: 1.65; transition: background .3s, color .3s; }
-    a { color: var(--brand); text-decoration: none; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-
-    nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); z-index: 10; }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-    nav .logo { font-weight: 800; color: var(--text); }
-    nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; align-items: center; }
-    nav ul a { color: var(--muted); font-size: 15px; }
-    nav ul a:hover { color: var(--brand); }
-    #theme { border: 1px solid var(--line); background: var(--surface); color: var(--text);
-             border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 14px; }
-
-    .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
-    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .04em; font-size: 14px; margin: 0 0 8px; }
-    .hero h1 { font-size: 46px; line-height: 1.2; margin: 0 0 14px; }
-    .hero p.lead { font-size: 18px; color: var(--muted); margin: 0 0 24px; max-width: 520px; }
-    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn { padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 15px; }
-    .btn.primary { background: var(--brand); color: var(--bg); }
-    .btn.ghost { border: 1.5px solid var(--line); color: var(--text); }
-    .avatar { width: 180px; height: 180px; border-radius: 50%; display: grid; place-items: center;
-              background: var(--brand); color: var(--bg); font-size: 64px; font-weight: 800;
-              box-shadow: 0 0 0 10px var(--surface); }
-
-    section { padding: 48px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 26px; margin: 0 0 22px; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card { background: var(--surface); border-radius: 14px; padding: 22px; }
-    .card .ic { font-size: 22px; font-weight: 800; color: var(--accent); }
-    .card h3 { margin: 6px 0 6px; font-size: 18px; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
-
-    .pubs { list-style: none; padding: 0; margin: 0; }
-    .pubs li { padding: 14px 0; border-bottom: 1px dashed var(--line); }
-    .pubs .yr { display: inline-block; min-width: 56px; color: var(--accent); font-weight: 700; }
-    .pubs .venue { color: var(--muted); font-style: italic; }
-
-    footer { padding: 36px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-
-    @media (max-width: 720px) {
-      nav ul li.menu { display: none; }
-      .hero { grid-template-columns: 1fr; padding-top: 40px; }
-      .avatar { width: 110px; height: 110px; font-size: 40px; order: -1; }
-      .hero h1 { font-size: 34px; }
-      .cards { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seungbong Han | HanLab KUBiostat</title>
+<meta name="description" content="Seungbong Han, Ph.D., Professor of Biostatistics, Korea University College of Medicine. Survival analysis, causal inference, and clinical prediction models.">
+<style>
+:root{--ink:#1d2129;--soft:#59606c;--line:#dcdfe4;--accent:#8b1230;--tint:#f5f6f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;color:var(--ink);background:#fff;line-height:1.65;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}
+nav .wrap{display:flex;gap:22px;align-items:center;min-height:54px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--soft);text-decoration:none;font-size:.94rem;padding:8px 0}
+nav a:hover{color:var(--accent)}
+nav .brand{color:var(--ink);font-weight:700;margin-right:auto}
+.hero{padding-top:72px;padding-bottom:72px}
+h1{font-size:clamp(2.2rem,5vw,3.3rem);line-height:1.12;margin:0 0 6px;letter-spacing:-.02em}
+.ko{color:var(--soft);font-size:1.15rem;margin:0 0 22px}
+.hero p{margin:0 0 14px;max-width:56ch}
+section{border-top:1px solid var(--line);padding:52px 0}
+section>.wrap{display:grid;grid-template-columns:210px minmax(0,1fr);gap:36px}
+h2{font-size:1.35rem;line-height:1.3;margin:0}
+h3{font-size:1.05rem;margin:32px 0 10px}
+.body>h3:first-child{margin-top:0}
+p{max-width:70ch}
+.body>p:first-child{margin-top:0}
+dl{margin:0}
+dl>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;padding:9px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft);font-variant-numeric:tabular-nums}
+dd{margin:0}
+dd span,.pubs span{display:block;color:var(--soft);font-size:.94rem}
+.areas h3{margin:0 0 4px}
+.areas p{margin:0 0 22px}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{padding:13px 0;border-bottom:1px solid var(--line)}
+.pubs strong{font-weight:650}
+.pubs b{color:var(--ink)}
+.big{font-size:1.22rem;margin:44px 0 6px}
+h4{font-size:1rem;margin:26px 0 4px;color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:650}
+summary span{color:var(--soft);font-weight:400}
+summary:hover{color:var(--accent)}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+details .pubs{padding:0 0 14px 18px}
+details .pubs li:last-child{border-bottom:0}
+.note{color:var(--soft);font-size:.92rem}
+footer{background:var(--tint);border-top:1px solid var(--line);padding:44px 0}
+footer address{font-style:normal}
+footer p{margin:0 0 8px}
+@media(max-width:760px){
+ .hero{padding-top:44px;padding-bottom:44px}
+ section>.wrap{grid-template-columns:1fr;gap:18px}
+ section{padding:38px 0}
+ dl>div{grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav{display:none}}
+</style>
 </head>
 <body>
-  <nav>
-    <div class="wrap">
-      <span class="logo">홍길동</span>
-      <ul>
-        <li class="menu"><a href="#research">연구</a></li>
-        <li class="menu"><a href="#pubs">논문</a></li>
-        <li class="menu"><a href="#contact">연락처</a></li>
-        <li><button id="theme" aria-label="다크 모드 전환">다크 모드</button></li>
-      </ul>
-    </div>
-  </nav>
+<nav aria-label="Main"><div class="wrap">
+<a class="brand" href="#top">HanLab KUBiostat</a>
+<a href="#research">Research</a><a href="#publications">Publications</a><a href="#career">Career</a><a href="#grants">Grants</a><a href="#service">Service</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a>
+</div></nav>
 
-  <header class="wrap">
-   <div class="hero">
-    <div>
-      <p class="eyebrow">BIOSTATISTICS · CLINICAL RESEARCH</p>
-      <h1>데이터로 더 나은<br>임상 결정을 돕습니다</h1>
-      <p class="lead">의학통계학 연구자 홍길동입니다. 생존분석과 임상시험 설계 방법론을 연구합니다.</p>
-      <div class="btns">
-        <a class="btn primary" href="#pubs">논문 보기</a>
-        <a class="btn ghost" href="cv.html">CV</a>
-      </div>
-    </div>
-    <div class="avatar" aria-hidden="true">홍</div>
-   </div>
-  </header>
+<main id="top">
+<header class="wrap hero">
+<div>
+<h1>Seungbong Han</h1>
+<p class="ko"><span lang="ko">한승봉</span>, Ph.D., M.S.</p>
+<p><strong>Professor, Department of Biostatistics</strong><br>College of Medicine, Korea University</p>
+<p><strong>Head, Department of Public Health Statistics</strong><br>Graduate School of Public Health, Korea University</p>
+<p>I develop statistical methods for censored survival data and apply them with clinical researchers, mainly in liver disease and cardiology.</p>
+<p><a href="mailto:hanseungbong@gmail.com">hanseungbong@gmail.com</a></p>
+</div>
+</header>
 
-  <section id="research">
-    <div class="wrap">
-      <h2>연구 관심 분야</h2>
-      <div class="cards">
-        <div class="card"><div class="ic">01</div><h3>경쟁위험 모형</h3><p>여러 종류의 사건이 경쟁하는 생존자료 분석</p></div>
-        <div class="card"><div class="ic">02</div><h3>임상예측모형</h3><p>예측모형 개발과 외부 검증, 최소 표본 수</p></div>
-        <div class="card"><div class="ic">03</div><h3>임상시험 설계</h3><p>비열등성 시험과 적응적 설계의 통계 방법</p></div>
-      </div>
-    </div>
-  </section>
+<section id="research"><div class="wrap"><h2>Research</h2><div class="body areas">
+<h3>Prediction models</h3>
+<p>Sample size, machine learning, and accuracy measures for models with time-to-event outcomes.</p>
+<h3>Survival analysis</h3>
+<p>Competing risks, interval-censored and doubly censored data, pseudo-observations, restricted mean survival time, and time-dependent covariates.</p>
+<h3>Causal inference and missing data</h3>
+<p>Propensity score methods, treatment delay effects, and multiple imputation for missing causes of failure.</p>
+<h3>Clinical collaboration</h3>
+<p>Randomized trials, nationwide cohort studies, and network meta-analyses, mainly in liver disease, cardiovascular disease, and ophthalmology.</p>
+</div></div></section>
 
-  <section id="pubs">
-    <div class="wrap">
-      <h2>최근 논문</h2>
-      <ul class="pubs">
-        <li><span class="yr">2026</span> 예시 논문 제목 A. <span class="venue">Journal Name</span></li>
-        <li><span class="yr">2025</span> 예시 논문 제목 B. <span class="venue">Journal Name</span></li>
-      </ul>
-    </div>
-  </section>
+<section id="publications"><div class="wrap"><h2>Publications</h2><div class="body">
+<p class="note">All 192 publications in my CV as of December 2026. * corresponding or co-corresponding author; † joint first author. Long author lists are shortened with an ellipsis.</p>
+<h3 class="big" id="methodological">Methodological papers (16)</h3>
+<h4>Prediction models and their evaluation</h4>
+<ul class="pubs">
+<li><strong>A Comparative Study of Minimum Sample Size Calculation Methods for Clinical Prediction Models Using Time-to-Event Data</strong><span>Kim YE, <b>Han S*</b>. Communications for Statistical Applications and Methods. To appear, 2027.</span></li>
+<li><strong>Simulation study for the machine learning models and evaluation measures in survival data</strong><span>Song H, Jung J, <b>Han S*</b>. Journal of the Korean Data Information Science Society. 2023;34(4):533–565.</span></li>
+<li><strong>Model evaluation based on the negative predictive value for interval-censored survival outcomes</strong><span><b>Han S</b>, Tsui KW, Andrei AC. Statistical Methods in Medical Research. 2017;26(2):661–673.</span></li>
+<li><strong>A Semiparametric Method to Measure Predictive Accuracy of Covariates for Doubly Censored Survival Outcomes</strong><span><b>Han S</b>, Lee JB. Communications for Statistical Applications and Methods. 2016;23(4):343–353.</span></li>
+</ul>
+<h4>Restricted mean survival time and time-dependent covariates</h4>
+<ul class="pubs">
+<li><strong>A Simulation Study Comparing Methods for Analyzing Survival Data with Time-Dependent Covariates</strong><span>Jung J, Lee Y, <b>Han S*</b>. Journal of Health Informatics and Statistics. 2026;51(4):1–7.</span></li>
+<li><strong>Extracting individual patient data and its application to the restricted mean survival time model: a simulation study</strong><span>Jung J, <b>Han S*</b>. The Korean Journal of Applied Statistics. 2026;39(5):1–21.</span></li>
+<li><strong>Cautionary use of RMST regression in the presence of time-dependent covariates: insights from extensive simulation studies</strong><span>Kim E, <b>Han S*</b>. The Korean Journal of Applied Statistics. 2025;38(4):415–438.</span></li>
+</ul>
+<h4>Propensity scores and missing causes of failure</h4>
+<ul class="pubs">
+<li><strong>Propensity score methods for estimating treatment delay effects</strong><span>Jung J, Song H, <b>Han S*</b>. The Korean Journal of Applied Statistics. 2023;36(5):415–445.</span></li>
+<li><strong>ROC analysis using covariate balancing propensity scores with an application to biochemical predictors for thyroid cancer</strong><span><b>Han S</b>, Andrei AC, Tsui KW, Yun SC, Yoon JH. Communications in Statistics – Simulation and Computation. 2022;51(2):374–390.</span></li>
+<li><strong>Multiple imputation analysis for propensity score matching with missing causes of failure: an application to hepatocellular carcinoma data</strong><span><b>Han S</b>, Tsui KW, Zhang H, Kim GA, Lim YS, Andrei AC. Statistical Methods in Medical Research. 2021;30(10):2313–2328.</span></li>
+</ul>
+<h4>Censored and competing risks survival data</h4>
+<ul class="pubs">
+<li><strong>Multiple imputation for competing risks survival data via pseudo-observations</strong><span><b>Han S</b>, Andrei AC, Tsui KW. Communications for Statistical Applications and Methods. 2018;25(4):385–396.</span></li>
+<li><strong>A flexible semiparametric modeling approach for doubly-censored data with an application to prostate cancer</strong><span><b>Han S</b>, Andrei AC, Tsui KW. Statistical Methods in Medical Research. 2016;25(4):1718–1735.</span></li>
+<li><strong>A semiparametric regression method for interval-censored data</strong><span><b>Han S</b>, Andrei AC, Tsui KW. Communications in Statistics – Simulation and Computation. 2014;43(1):18–30.</span></li>
+<li><strong>A Flexible Modeling Approach for Current Status Survival Data via Pseudo-Observations</strong><span><b>Han S</b>, Andrei AC, Tsui KW. The Korean Journal of Applied Statistics. 2012;25(6):947–958.</span></li>
+</ul>
+<h4>Multiple hypothesis testing</h4>
+<ul class="pubs">
+<li><strong>Efficient Stratified Testing Procedure for a False Discovery Rate</strong><span><b>Han S</b>, Andrei AC, Tsui KW. Communications in Statistics – Simulation and Computation. 2015;44(5):1117–1125.</span></li>
+<li><strong>A Robust Method for Large-Scale Multiple Hypotheses Testing</strong><span><b>Han S</b>, Andrei AC, Tsui KW. Biometrical Journal. 2010;52(2):222–32.</span></li>
+</ul>
+<h3 class="big" id="collaboration">Collaboration papers (176)</h3><p class="note">Select a topic to open its list.</p>
+<details><summary>Viral hepatitis and chronic liver disease <span>(27)</span></summary>
+<ul class="pubs">
+<li><strong>Mortality Risk in Steatotic Liver Disease Stratified by Cardiometabolic Risk Factors and Alcohol Consumption: A Nationwide Cohort Study</strong><span>Park Y, Jung J, <b>Han S</b>, Hong H, Kim GA. Gut and Liver. 2026. Online ahead of print.</span></li>
+<li><strong>Dynamic Transitions in Steatotic Liver Disease Subtypes and Risk of Liver-Related Events: A Nationwide Cohort Study</strong><span>Park Y, Jung J, <b>Han S</b>, Hong H, Kim GA. Clinical and Molecular Hepatology. 2026. Online ahead of print.</span></li>
+<li><strong>Impact of newer antihyperglycemic agents on hepatic complications: A systematic review and meta-analysis of data from 5.3 million patients with type 2 diabetes mellitus</strong><span>Yang J, Hwang Y, Ju JS, <b>Han S*</b>, An J*, Shim JH*. Hepatology. 2026. Online ahead of print.</span></li>
+<li><strong>Early antiviral treatment with tenofovir alafenamide to prevent serious clinical adverse events in adults with chronic hepatitis B and moderate or high viraemia (ATTENTION): interim results from a randomised controlled trial</strong><span>Lim YS, Yu ML, Choi J, …, Peng CY, <b>Han S</b>. The Lancet Gastroenterology &amp; Hepatology. 2025;10(4):295–305.</span></li>
+<li><strong>Metabolic dysfunction-associated steatotic liver disease and MetALD increases the risk of liver cancer and gastrointestinal cancer: A nationwide cohort study</strong><span>Park Y, Jung J, <b>Han S</b>, Kim GA. Alimentary Pharmacology &amp; Therapeutics. 2024;60(11–12):1599–1608.</span></li>
+<li><strong>Viral Load-Based Prediction of Hepatocellular Carcinoma Risk in Noncirrhotic Patients With Chronic Hepatitis B: A Multinational Study for the Development and External Validation of a New Prognostic Model</strong><span>Kim GA, Lim YS, <b>Han S</b>, …, Yang HI, Chen CJ. Annals of Internal Medicine. 2024;177(10):1308–1318.</span></li>
+<li><strong>Non-Linear Association Between Liver Fibrosis Scores and Viral Load in Patients with Chronic Hepatitis B</strong><span>Kim GA, Choi SW, <b>Han S</b>, Lim YS. Clinical and Molecular Hepatology. 2024;30(4):793–806.</span></li>
+<li><strong>Effect of direct-acting antivirals on disease burden of hepatitis C virus infection in South Korea in 2007-2021: a nationwide, multicentre, retrospective cohort study</strong><span>Sohn W, Park SY, Lee TH, …, Kim W*, <b>Han S*</b>, Kim SU*. eClinicalMedicine. 2024;73:102671.</span></li>
+<li><strong>A risk prediction model for hepatocellular carcinoma in non-alcoholic fatty liver disease without cirrhosis: HCC prediction for non-cirrhotic NAFLD</strong><span>Kim GA, Park Y, Oh SJ, Jung J, <b>Han S</b>, Chang HS, Park SW, Kim TH, Park HW, Choe J, Kim J, Lee HC. Liver International. 2024;44(3):738–748.</span></li>
+<li><strong>Five-year on-treatment variables-based PPACS model predicts subsequent hepatocellular carcinoma in entecavir/tenofovir-treated patients</strong><span>Ha Y, Lim J, Chon YE, Kim MN, Lee JH, Kim KM, Shim JH, Lee D, Hwang SG, <b>Han S*</b>, Lee HC*. International Journal of Cancer. 2023;153(12):2045–2054.</span></li>
+<li><strong>A model for predicting poor survival in patients with cirrhosis undergoing portosystemic shunt embolization</strong><span>Choi WM, Yoo SY, Chang JI, <b>Han S</b>, Kim YS, Sinn DH, Choi SH, Gwon DI, Lim YS. Journal of Gastroenterology and Hepatology. 2023;38(9):1629–1636.</span></li>
+<li><strong>Identification of hepatic steatosis in living liver donors by machine learning models</strong><span>Lim J†, <b>Han S†</b>, Lee D, Shim JH, Kim KM, Lim YS, Lee HC, Jung DH, Lee SG, Kim KH, Choi J. Hepatology Communications. 2022;6(7):1689–1698.</span></li>
+<li><strong>Increasing on-treatment hepatocellular carcinoma risk with decreasing baseline viral load in HBeAg-positive chronic hepatitis B</strong><span>Choi WM, Kim GA, Choi J, <b>Han S</b>, Lim YS. Journal of Clinical Investigation. 2022;132(10):e154833.</span></li>
+<li><strong>A risk scoring system to predict clinical events in chronic hepatitis B virus infection: A nationwide cohort study</strong><span>Jo AJ, Choi WM, Kim HJ, Choi SH, <b>Han S</b>, Ko MJ, Lim YS. Journal of Viral Hepatitis. 2022;29(2):115–123.</span></li>
+<li><strong>Association of aspirin and statin use with the risk of liver cancer in chronic hepatitis B: A nationwide population-based study</strong><span>Choi WM, Kim HJ, Jo AJ, Choi SH, <b>Han S</b>, Ko MJ, Lim YS. Liver International. 2021;41(11):2777–2785.</span></li>
+<li><strong>Risk of hepatocellular carcinoma with tenofovir versus entecavir in chronic hepatitis B</strong><span>Choi WM, Choi J, Wong GL, <b>Han S</b>, Lim YS. The Lancet Gastroenterology &amp; Hepatology. 2021;6(2):87.</span></li>
+<li><strong>Moderate levels of serum hepatitis B virus DNA are associated with the highest risk of hepatocellular carcinoma in chronic hepatitis B patients</strong><span>Kim GA, <b>Han S</b>, Choi GH, Choi J, Lim YS. Alimentary Pharmacology &amp; Therapeutics. 2020;51(11):1169–1179.</span></li>
+<li><strong>Earlier Alanine Aminotransferase Normalization During Antiviral Treatment Is Independently Associated With Lower Risk of Hepatocellular Carcinoma in Chronic Hepatitis B</strong><span>Choi J, Kim GA, <b>Han S</b>, Lim YS. American Journal of Gastroenterology. 2020;115(3):406–414.</span></li>
+<li><strong>High risk of clinical events in untreated HBeAg-negative chronic hepatitis B patients with high viral load and no significant ALT elevation</strong><span>Choi GH, Kim GA, Choi J, <b>Han S</b>, Lim YS. Alimentary Pharmacology &amp; Therapeutics. 2019;50(2):215–226.</span></li>
+<li><strong>Chronic hepatitis B infection and non-hepatocellular cancers: A hospital registry-based, case-control study</strong><span>An J, Kim JW, Shim JH, <b>Han S</b>, …, Kim JH, Lee HC. PLoS One. 2018;13(3):e0193232.</span></li>
+<li><strong>High risk of hepatocellular carcinoma and death in patients with immune-tolerant-phase chronic hepatitis B</strong><span>Kim GA, Lim YS, <b>Han S</b>, Choi J, Shim JH, Kim KM, Lee HC, Lee YS. Gut. 2018;67(5):945–952.</span></li>
+<li><strong>Increasing burden of liver cancer despite extensive use of antiviral agents in a hepatitis B virus-endemic population</strong><span>Choi J, <b>Han S</b>, Kim N, Lim YS. Hepatology. 2017;66(5):1454–1463.</span></li>
+<li><strong>Higher Risk of Hepatocellular Carcinoma in Chronic Hepatitis B vs Chronic Hepatitis C after Achievement of Virologic Response</strong><span>Kim GA, <b>Han S</b>, Kim HD, An J, Lim YS. Journal of Viral Hepatitis. 2017;24(11):990–997.</span></li>
+<li><strong>Intimate association of visceral obesity with non-alcoholic fatty liver disease in healthy Asians: A case-control study</strong><span>Ha Y, Seo N, Shim JH, …, <b>Han S</b>, …, Chung YH, Lee YS. Journal of Gastroenterology and Hepatology. 2015;30(11):1666–72.</span></li>
+<li><strong>Mortality, Liver Transplantation, and Hepatocellular Carcinoma Among Patients With Chronic Hepatitis B Treated With Entecavir Versus Lamivudine</strong><span>Lim YS, <b>Han S</b>, Heo NY, Shim JH, Lee HC, Suh DJ. Gastroenterology. 2014;147(1):152–61.</span></li>
+<li><strong>Multicenter comparison of PEG-IFN α2a or α2b plus ribavirin for treatment-naive HCV patient in Korean population</strong><span>Jin YJ, Lee JW, Lee JI, …, Yang JM, <b>Han S</b>. BMC Gastroenterology. 2013;13:74.</span></li>
+<li><strong>Predicting survival after living and deceased donor liver transplantation in adult patients with acute liver failure</strong><span>Jin YJ, Lim YS, <b>Han S</b>, Lee HC, Hwang S, Lee SG. Journal of Gastroenterology. 2012;47(10):1115–24.</span></li>
+</ul></details>
+<details><summary>Hepatocellular carcinoma: diagnosis, treatment, and prognosis <span>(27)</span></summary>
+<ul class="pubs">
+<li><strong>Updated Network Meta-Analysis of First-Line Systemic Treatments for Advanced HCC: Consistent Role of TACE</strong><span>Kim YR, Kim E, Kim HI, <b>Han S*</b>, An J*, Shim JH*. Liver Cancer. 2025.</span></li>
+<li><strong>LI-RADS for Diagnosing Hepatocellular Carcinoma in Patients with Noncirrhotic Chronic Hepatitis C</strong><span>An J, Park R, Kim E, …, <b>Han S</b>, …, Choi SH, Shim JH. Radiology. 2025;314(3):e241856.</span></li>
+<li><strong>Risk of Variceal Bleeding in Patients Receiving Atezolizumab-Bevacizumab Treatment for Hepatocellular Carcinoma</strong><span>Park K, Lee HW, Kim E, …, <b>Han S*</b>, Choi J*. Alimentary Pharmacology &amp; Therapeutics. 2025;61(8):1310–1317.</span></li>
+<li><strong>Loco-regional therapies competing with radiofrequency ablation in potential indications for hepatocellular carcinoma: a network meta-analysis</strong><span>Kim HI, An J, <b>Han S*</b>, Shim JH*. Clinical and Molecular Hepatology. 2023.</span></li>
+<li><strong>Ranking of transarterial and targeted therapies for advanced hepatocellular carcinoma in the era of immuno-oncology: A network meta-analysis of randomized sorafenib-controlled trials</strong><span>An J, <b>Han S*</b>, Kim HI, Shim JH*. Hepatology Communications. 2022;6(10):2886–2900.</span></li>
+<li><strong>Impact of HBsAg seroclearance on late recurrence of hepatitis B virus-related hepatocellular carcinoma after surgical resection</strong><span>Yoo S, Kim JY, Lim YS, <b>Han S</b>, Choi J. Journal of Hepatology. 2022;77(4):939–946.</span></li>
+<li><strong>A simple and clinically applicable model to predict liver-related morbidity after hepatic resection for hepatocellular carcinoma</strong><span>Choi J, Kim SH, <b>Han S</b>, Lee D, Shim JH, Lim YS, Lee HC, Chung YH, Lee YS, Lee SG, Kim KH, Kim KM. PLoS One. 2020;15(11):e0241808.</span></li>
+<li><strong>A Prospective Evaluation of the Reliability and Utility of Quality of Life Measures in Patients With Hepatocellular Carcinoma</strong><span>Kim GA, Kim HI, Chang S, An J, Lee D, Lee HC, <b>Han S*</b>, Shim JH*. American Journal of Clinical Oncology. 2019;42(7):555–563.</span></li>
+<li><strong>Longitudinal Assessment of Three Serum Biomarkers to Detect Very Early Stage Hepatocellular Carcinoma</strong><span>Choi J, Kim GA, <b>Han S</b>, Lee W, Chun S, Lim YS. Hepatology. 2019;69(5):1983–1994.</span></li>
+<li><strong>Sarcopenia Predicts Prognosis in Patients with Newly Diagnosed Hepatocellular Carcinoma, Independent of Tumor Stage and Liver Function</strong><span>Ha Y, Kim D, <b>Han S</b>, Chon YE, Lee YB, Kim MN, Lee JH, Park H, Rim KS, Hwang SG. Cancer Research and Treatment. 2018;50(3):843–851.</span></li>
+<li><strong>Temporal improvement in survival of patients with hepatocellular carcinoma in a hepatitis B virus-endemic population</strong><span>Kim BH, Lim YS, Kim EY, Kong HJ, Won YJ, <b>Han S</b>, Park S, Hwang JS. Journal of Gastroenterology and Hepatology. 2018;33(2):475–483.</span></li>
+<li><strong>Clinical validity of Metroticket calculator in transplant patients undergoing prior chemoembolization for hepatocellular carcinoma</strong><span>Kim HD, Song GW, Shim JH*, <b>Han S*</b>, …, Sung KB, Lee SG. Hepatology International. 2017;11(2):209–219.</span></li>
+<li><strong>MRI With Liver-Specific Contrast for Surveillance of Patients With Cirrhosis at High Risk of Hepatocellular Carcinoma</strong><span>Kim SY, An J, Lim YS, <b>Han S</b>, Lee JY, Byun JH, Won HJ, Lee SJ, Lee HC, Lee YS. JAMA Oncology. 2017;3(4):456–463.</span></li>
+<li><strong>Alpha-fetoprotein normalization as a prognostic surrogate in small hepatocellular carcinoma after stereotactic body radiotherapy: a propensity score matching analysis</strong><span>Jung J, Yoon SM, <b>Han S</b>, Shim JH, Kim KM, Lim YS, Lee HC, Kim SY, Park JH, Kim JH. BMC Cancer. 2015;15:987.</span></li>
+<li><strong>A Patient-Based Nomogram for Predicting Overall Survival after Radiofrequency Ablation for Hepatocellular Carcinoma</strong><span>Lee S, <b>Han S</b>, Shim JH, …, Lee YS, Lee HC. Journal of Vascular and Interventional Radiology. 2015;26(12):1787–94.e1.</span></li>
+<li><strong>Propensity Score Matching Analysis of Changes in Alpha-Fetoprotein Levels after Combined Radiotherapy and Transarterial Chemoembolization for Hepatocellular Carcinoma with Portal Vein Tumor Thrombus</strong><span>Jeong Y, Yoon SM, <b>Han S</b>, …, Choi EK, Kim JH. PLoS One. 2015;10(8):e0135298.</span></li>
+<li><strong>Nomograms for Predicting Outcomes after Chemoembolization in Patients with Nonmetastatic Hepatocellular Carcinoma</strong><span>Ha Y, <b>Han S</b>, Shim JH, Ko GY, Yoon HK, Sung KB, Lee D, Kim KM, Lim YS, Chung YH, Lee YS, Lee HC. Journal of Vascular and Interventional Radiology. 2015;26(8):1093–1101.e1.</span></li>
+<li><strong>Evaluation of Early-stage Hepatocellular Carcinoma by Magnetic Resonance Imaging with Gadoxetic Acid Detects Additional Lesions and Increases Overall Survival</strong><span>Kim HD, Lim YS, <b>Han S</b>, An J, Kim GA, Kim SY, Lee SJ, Won HJ, Byun JH. Gastroenterology. 2015;148(7):1371–82.</span></li>
+<li><strong>Prognostic Nomograms for Prediction of Recurrence and Survival After Curative Liver Resection for Hepatocellular Carcinoma</strong><span>Shim JH, Jun MJ, <b>Han S</b>, Lee YJ, Lee SG, Kim KM, Lim YS, Lee HC. Annals of Surgery. 2015;261(5):939–46.</span></li>
+<li><strong>Prognostic Scoring Models for Patients Undergoing Sorafenib Treatment for Advanced Stage Hepatocellular Carcinoma in Real-Life Practice</strong><span>Choi GH†, <b>Han S†</b>, Shim JH, Ryu MH, Ryoo BY, Kang YK, Kim KM, Lim YS, Lee HC. American Journal of Clinical Oncology. 2017;40(2):167–174.</span></li>
+<li><strong>Prognostic performance of preoperative gadoxetic acid-enhanced MRI in resectable hepatocellular carcinoma</strong><span>Shim JH, <b>Han S</b>, Shin YM, Lee YJ, Lee SG, Kim KM, Lim YS, Lee HC. Journal of Magnetic Resonance Imaging. 2015;41(4):1115–23.</span></li>
+<li><strong>Prognostic Value of Hepatocyte Nuclear Factors 4α and 1α Identified by Tissue Microarray in Resectable Hepatocellular Carcinoma</strong><span>Shim JH, Kang HJ, <b>Han S</b>, Lee YJ, Lee SG, Yu E, Lee HC. Journal of Gastroenterology and Hepatology. 2014;29(3):524–32.</span></li>
+<li><strong>Optimal measurement modality and method for evaluation of responses to transarterial chemoembolization of hepatocellular carcinoma based on enhancement criteria</strong><span>Shim JH, <b>Han S</b>, Shin YM, Yu E, Park W, Kim KM, Lim YS, Lee HC. Journal of Vascular and Interventional Radiology. 2013;24(3):316–25.</span></li>
+<li><strong>Hepatocyte nuclear factor 1β is a novel prognostic marker independent of the milan criteria in transplantable hepatocellular carcinoma: A retrospective analysis based on tissue microarrays</strong><span>Shim JH, Lee HC, <b>Han S</b>, Kang HJ, Yu E, Lee SG. Liver Transplantation. 2013;19(3):336–45.</span></li>
+<li><strong>Half-Life of Serum Alpha-Fetoprotein: An Early Prognostic Index of Recurrence and Survival After Hepatic Resection for Hepatocellular Carcinoma</strong><span>Shim JH, <b>Han S</b>, Lee YJ, Lee SG, Kim KM, Lim YS, Chung YH, Lee YS, Lee HC. Annals of Surgery. 2013;257(4):708–17.</span></li>
+<li><strong>Clinical Utility of Des-Y-Carboxy Prothrombin Kinetics as a Complement to Radiologic Response in Patients with Hepatocellular Carcinoma Undergoing Transarterial Chemoembolization</strong><span>Park WH, Shim JH, <b>Han S</b>, Won HJ, Shin YM, Kim KM, Lim YS, Lee HC. Journal of Vascular and Interventional Radiology. 2012;23(7):927–936.</span></li>
+<li><strong>Is Serum Alpha-Fetoprotein Useful for Predicting Recurrence and Mortality Specific to Hepatocellular Carcinoma After Hepatectomy? A Test Based on Propensity Scores and Competing Risks Analysis</strong><span>Shim JH, Yoon DL, <b>Han S</b>, Lee YJ, Lee SG, Kim KM, Lim YS, Lee HC, Chung YH, Lee YS. Annals of Surgical Oncology. 2012;19(12):3687–96.</span></li>
+</ul></details>
+<details><summary>Cardiovascular and cardiometabolic disease <span>(55)</span></summary>
+<ul class="pubs">
+<li><strong>Cardiorenal Outcomes of Empagliflozin Versus Dapagliflozin in Secondary Prevention Among Patients With Type 2 Diabetes and Atherosclerotic Cardiovascular Disease: A Nationwide Cohort Study</strong><span>Park S, Jung J, Jeong J, Jang MH, Kim YG, Ann SH, Kim SJ, <b>Han S*</b>, Park GM*. Diabetes, Obesity and Metabolism. 2026;28(10):9680–9684.</span></li>
+<li><strong>Cardiorenal outcomes of empagliflozin versus dapagliflozin in primary prevention among patients with type 2 diabetes: A nationwide cohort study</strong><span>Park S, Jung J, Jeong J, Jang MH, Kim YG, Ann SH, Kim SJ, <b>Han S*</b>, Park GM*. Diabetes Research and Clinical Practice. 2026;236:113239.</span></li>
+<li><strong>Association of metabolic dysfunction-associated steatotic liver disease and steatosis-associated fibrosis estimator with subclinical coronary atherosclerosis: observation cohort study</strong><span>Jeong J, <b>Han S*</b>, Park GM*, Park S, Jeon YJ, Lim S, Kwon WJ, Choi SH, Park NH. Scientific Reports. 2025;15(1):24953.</span></li>
+<li><strong>Differential impact of lipoprotein(a) on subclinical coronary atherosclerosis in asymptomatic individuals with and without diabetes mellitus</strong><span>Jang MH, Park S, Ann SH, Kim YG, Jeon YJ, Lim S, Kwon WJ, Choi SH, <b>Han S*</b>, Park GM*. Scientific Reports. 2025;15(1):20436.</span></li>
+<li><strong>Association between smoking status and subclinical coronary atherosclerosis in asymptomatic Korean individuals</strong><span>Lee H, Ha J, Park KS, Jeon YJ, Park S, Ann SH, Kim YG, Lee Y, Kwon WJ, Choi SH, <b>Han S*</b>, Park GM*. Epidemiology and Health. 2024;46:e2024064.</span></li>
+<li><strong>Comprehensive Prediction of Subclinical Coronary Atherosclerosis in Subjects Without Traditional Cardiovascular Risk Factors</strong><span>Park S, Jeon YJ, Ann SH, Kim YG, Lee Y, Choi SH, <b>Han S*</b>, Park GM*. American Journal of Cardiology. 2023;198:64–71.</span></li>
+<li><strong>Prediction of the 10-year risk of atherosclerotic cardiovascular disease in the Korean population</strong><span>Park S, Kim YG, Ann SH, Cho YR, Kim SJ, <b>Han S*</b>, Park GM*. Epidemiology and Health. 2023;e2023052.</span></li>
+<li><strong>Evidence-Based Optimal Medical Therapy and Mortality in Patients With Acute Myocardial Infarction After Percutaneous Coronary Intervention</strong><span>Lee K†, <b>Han S†</b>, Lee M, Kim DW, Kwon J, Park GM, Park MW. Journal of the American Heart Association. 2023;12(10):e024370.</span></li>
+<li><strong>Ticagrelor versus prasugrel in patients with acute myocardial infarction</strong><span>Park S, Kim YG, Ann SH, Park HW, Suh J, Roh JH, Cho YR, <b>Han S*</b>, Park GM*. International Journal of Cardiology. 2021;344:25–30.</span></li>
+<li><strong>Pre-existing depression in patients with coronary artery disease undergoing percutaneous coronary intervention</strong><span>Park J, Park S, Kim YG, Ann SH, Park HW, Suh J, Roh JH, Cho YR, <b>Han S*</b>, Park GM*. Scientific Reports. 2021;11(1):8600.</span></li>
+<li><strong>Comparison of new implantation of cardiac implantable electronic device between tertiary and non-tertiary hospitals: a Korean nationwide study</strong><span><b>Han S</b>, Park GM, Kim YG, Hwang KW, Kwon CH, Roh JH, Park S, Won KB, Ann SH, Kim SJ, Lee SG. Scientific Reports. 2021;11(1):3705.</span></li>
+<li><strong>Beta-blockers provide a differential survival benefit in patients with coronary artery disease undergoing contemporary post-percutaneous coronary intervention management</strong><span>Lee PH, Park GM*, <b>Han S*</b>, Kim YG, Lee JY, Roh JH, Lee JH, Kim YH, Lee SW. Scientific Reports. 2020;10(1):22121.</span></li>
+<li><strong>Angiotensin Converting Enzyme Inhibitor versus Angiotensin Receptor Blocker Based Optimal Medical Therapy after Percutaneous Coronary Intervention: A Nationwide Cohort Study</strong><span>Park S, Kim YG, Ann SH, Park HW, Suh J, Roh JH, Cho YR, <b>Han S*</b>, Park GM*. Journal of Cardiovascular Pharmacology. 2021;77(1):61–68.</span></li>
+<li><strong>Sex-related impacts on clinical outcomes after percutaneous coronary intervention</strong><span>Park HW, <b>Han S</b>, Park GM, Ann SH, Suh J, Kim YG, Lee SW, Kim YH. Scientific Reports. 2020;10(1):15262.</span></li>
+<li><strong>Comparison between angiotensin-converting enzyme inhibitor and angiotensin receptor blocker after percutaneous coronary intervention</strong><span>Ann SH, Strauss MH, Park GM*, <b>Han S*</b>, …, Her SH, Lee SW. International Journal of Cardiology. 2020;306:35–41.</span></li>
+<li><strong>Randomized Trial Evaluating Percutaneous Coronary Intervention for the Treatment of Chronic Total Occlusion</strong><span>Lee SW, Lee PH, Ahn JM, …, <b>Han S</b>, …, Asakura Y, Park SJ. Circulation. 2019;139(14):1674–1683.</span></li>
+<li><strong>Moderate-intensity versus high-intensity statin therapy in Korean patients with angina undergoing percutaneous coronary intervention with drug-eluting stents: A propensity-score matching analysis</strong><span>Park MW, Park GM*, <b>Han S*</b>, …, Her SH, Lee SG. PLoS One. 2018;13(12):e0207889.</span></li>
+<li><strong>Impact of diabetes mellitus in patients undergoing contemporary percutaneous coronary intervention: Results from a Korean nationwide study</strong><span>Yang Y, Park GM*, <b>Han S*</b>, …, Her SH, Lee SG. PLoS One. 2018;13(12):e0208746.</span></li>
+<li><strong>Effect of atrial fibrillation in Asian patients undergoing percutaneous coronary intervention with drug-eluting stents for stable coronary artery disease: Results from a Korean nationwide study</strong><span><b>Han S</b>, Park GM, Kim YG, Hwang KW, Roh JH, Won KB, Ann SH, Kim SJ, Lee SG. Medicine. 2018;97(48):e13488.</span></li>
+<li><strong>Fate of Grafts Bypassing Nonischemic Versus Ischemic Inducing Coronary Stenosis</strong><span>Roh JH, Kim YH, Yang DH, <b>Han S</b>, …, Park SW, Park SJ. American Journal of Cardiology. 2018;122(7):1148–1154.</span></li>
+<li><strong>Metabolic Syndrome and the Risk of New-Onset Atrial Fibrillation in Middle-Aged East Asian Men</strong><span>Kim YG, Choi KJ, <b>Han S</b>, …, Nam GB, Kim YH. Circulation Journal. 2018;82(7):1763–1769.</span></li>
+<li><strong>Trends, Characteristics, and Clinical Outcomes of Patients Undergoing Percutaneous Coronary Intervention in Korea between 2011 and 2015</strong><span><b>Han S</b>, Park GM, Kim YG, Park MW, Her SH, Lee SW, Kim YH. Korean Circulation Journal. 2018;48(4):310–321.</span></li>
+<li><strong>Incremental Value of Subtended Myocardial Mass for Identifying FFR-Verified Ischemia Using Quantitative CT Angiography: Comparison With Quantitative Coronary Angiography and CT-FFR</strong><span>Yang DH, Kang SJ, Koo HJ, …, <b>Han S</b>, …, Mintz GS, Kim YH. JACC: Cardiovascular Imaging. 2019;12(4):707–717.</span></li>
+<li><strong>Impact of Significant Mitral Regurgitation on Assessing the Severity of Aortic Stenosis</strong><span>Lee PH, Hong JA, Sun BJ, <b>Han S</b>, Park S, Jang JY, Kim DH, Kang DH, Song JK, Song JM. Journal of the American Society of Echocardiography. 2018;31(1):26–33.</span></li>
+<li><strong>Long-term outcomes of bypass grafting versus drug-eluting stenting for left main coronary artery disease: Results from the IRIS-MAIN registry</strong><span>Lee PH, Lee JY, Lee CW, <b>Han S</b>, Ahn JM, Park DW, Kang SJ, Lee SW, Kim YH, Park SW, Park SJ. American Heart Journal. 2017;193:76–83.</span></li>
+<li><strong>Impact of coronary lumen reconstruction on the estimation of endothelial shear stress: in vivo comparison of three-dimensional quantitative coronary angiography and three-dimensional fusion combining optical coherent tomography</strong><span>Kweon J, Kang SJ, Kim YH, …, <b>Han S</b>, …, Park SW, Park SJ. European Heart Journal – Cardiovascular Imaging. 2018;19(10):1134–1141.</span></li>
+<li><strong>Coronary CT angiography characteristics of OCT-defined thin-cap fibroatheroma: a section-to-section comparison study</strong><span>Yang DH, Kang SJ, Koo HJ, …, <b>Han S</b>, …, Mintz GS, Kim YH. European Radiology. 2018;28(2):833–843.</span></li>
+<li><strong>Impact of Follow-Up Ischemia on Myocardial Perfusion Single-Photon Emission Computed Tomography in Patients with Coronary Artery Disease</strong><span>Kang SH, Choi HI, Kim YH, …, <b>Han S</b>, …, Park SW, Park SJ. Yonsei Medical Journal. 2017;58(5):934–943.</span></li>
+<li><strong>Generalizability of EXCEL and NOBLE results to a large registry population with unprotected left main coronary artery disease</strong><span>Lee PH, Kang SH, <b>Han S</b>, …, Park DW, Park SJ. Coronary Artery Disease. 2017;28(8):675–682.</span></li>
+<li><strong>Role of Coronary Artery Calcium Scoring in Detection of Coronary Artery Disease according to Framingham Risk Score in Populations with Low to Intermediate Risks</strong><span>Kim WJ, Kwon CH, <b>Han S</b>, …, Park SW, Park SJ. Journal of Korean Medical Science. 2016;31(6):902–8.</span></li>
+<li><strong>Role of soluble ST2 as a prognostic marker in patients with acute heart failure and renal insufficiency</strong><span>Kim MS, Jeong TD, <b>Han S</b>, Min WK, Kim JJ. Journal of Korean Medical Science. 2015;30(5):569–575.</span></li>
+<li><strong>Seven-Year Clinical Outcomes of Successful Versus Failed Revascularization Using Drug-Eluting Stents for the Treatment of Coronary Chronic Total Occlusion</strong><span>Park JP, <b>Han S</b>, Sung KC, Lee JY, Choi HI. Journal of Invasive Cardiology. 2016;28(6):229–36.</span></li>
+<li><strong>Effect of Short-Term Steroid Therapy on Early Recurrence During the Blanking Period After Catheter Ablation of Atrial Fibrillation</strong><span>Kim YR, Nam GB, <b>Han S</b>, Kim SH, Kim KH, Lee S, Kim J, Choi KJ, Kim YH. Circulation: Arrhythmia and Electrophysiology. 2015;8(6):1366–72.</span></li>
+<li><strong>Trends in Outcomes of Revascularization for Left Main Coronary Disease or Three-Vessel Disease With the Routine Incorporation of Fractional Flow Reserve in Real Practice</strong><span>Ahn JM, Yoon SH, Roh JH, …, <b>Han S</b>, Park SW, Park SJ. American Journal of Cardiology. 2015;116(8):1163–71.</span></li>
+<li><strong>Predictors of Permanent Pacemaker Insertion Following Transcatheter Aortic Valve Replacement With the CoreValve Revalving System Based on Computed Tomography Analysis: An Asian Multicenter Registry Study</strong><span>Kim WJ, Ko YG, <b>Han S</b>, Kim YH, Dy TC, Posas FE, Lee MK, Kim HS, Hong MK, Jang Y, Grube E, Park SJ. Journal of Invasive Cardiology. 2015;27(7):334–40.</span></li>
+<li><strong>Clinical impact and cost-effectiveness of coronary computed tomography angiography or exercise electrocardiogram in individuals without known cardiovascular disease</strong><span>Park GM, Kim SH, Jo MW, …, <b>Han S</b>, …, Park SW, Park SJ. Medicine. 2015;4(21):e917.</span></li>
+<li><strong>Multimodality imaging of attenuated plaque using grayscale and virtual histology intravascular ultrasound and optical coherent tomography</strong><span>Kang SJ, Ahn JM, <b>Han S</b>, Park DW, Lee SW, Kim YH, Lee CW, Park SW, Mintz GS, Park SJ. Catheterization and Cardiovascular Interventions. 2016;88(1):E1–E11.</span></li>
+<li><strong>Response to letter regarding article, “optimal duration of dual antiplatelet therapy after drug-eluting stent implantation: a randomized, controlled trial”</strong><span>Park SJ, Lee CW, Ahn JM, …, <b>Han S</b>, …, Lee K, Jang JS. Circulation. 2014;130(18):e161–2.</span></li>
+<li><strong>Model for assessing cardiovascular risk in a Korean population</strong><span>Park GM, <b>Han S</b>, Kim SH, …, Park SW, Park SJ. Circulation: Cardiovascular Quality and Outcomes. 2014;7(6):944–51.</span></li>
+<li><strong>Prevalence and clinical implications of newly revealed, asymptomatic abnormal ankle-brachial index in patients with significant coronary artery disease</strong><span>Lee JY, Lee SW, Lee WS, <b>Han S</b>, …, Park SW, Park SJ. JACC: Cardiovascular Interventions. 2013;6(12):1303–13.</span></li>
+<li><strong>Comparison of Dual Versus Triple Antiplatelet Therapy After Drug-Eluting Stent According to Stent Length (from the Pooled Analysis of DECLARE Trials)</strong><span>Lee SW, Lee JY, Ahn JM, …, <b>Han S</b>, …, Park SW, Park SJ. American Journal of Cardiology. 2013;112(11):1738–44.</span></li>
+<li><strong>Mitral valve repair versus replacement for moderate-to-severe mitral regurgitation in patients undergoing concomitant aortic valve replacement</strong><span>Kim GS, Kim JB, <b>Han S</b>, Choo SJ, Chung CH, Lee JW, Jung SH. Interactive Cardiovascular and Thoracic Surgery. 2014;18(1):73–9.</span></li>
+<li><strong>Trends in the outcomes of percutaneous coronary intervention with the routine incorporation of fractional flow reserve in real practice</strong><span>Park SJ, Ahn JM, Park GM, …, <b>Han S</b>, …, Mintz GS, Park SW. European Heart Journal. 2013;34(43):3353–61.</span></li>
+<li><strong>Optimal Duration of Dual Antiplatelet Therapy after Drug-Eluting Stent Implantation: A Randomized Controlled Trial</strong><span>Lee CW, Ahn JM, Park DW, …, <b>Han S</b>, …, Jang JS, Park SJ. Circulation. 2014;129(3):304–12.</span></li>
+<li><strong>Differential Impact of Cilostazol on Restenosis According to Implanted Stent Type (from a Pooled Analysis of Three DECLARE Randomized Trials)</strong><span>Lee SW, Ahn JM, <b>Han S</b>, …, Park SW, Park SJ. American Journal of Cardiology. 2013;112(9):1328–34.</span></li>
+<li><strong>Long-term comparison of apical versus asymmetric hypertrophic cardiomyopathy</strong><span>Kim SH, Kim SO, <b>Han S</b>, …, Kim CH, Kim YH. International Heart Journal. 2013;54(4):207–11.</span></li>
+<li><strong>Sex differences in the visual-functional mismatch between coronary angiography or intravascular ultrasound versus fractional flow reserve</strong><span>Kang SJ, Ahn JM, <b>Han S</b>, Lee JY, Kim WJ, Park DW, Lee SW, Kim YH, Lee CW, Park SW, Mintz GS, Park SJ. JACC: Cardiovascular Interventions. 2013;6(6):562–8.</span></li>
+<li><strong>Prevalence of Coronary Atherosclerosis in Asymptomatic Healthy Subjects: An Intravascular Ultrasound Study of Donor Hearts</strong><span>Kim MS, Kang SJ, Lee CW, <b>Han S</b>, Park DW, Lee SW, Kim YH, Park SW, Park SJ, Kim JJ. Journal of Atherosclerosis and Thrombosis. 2013;20(5):465–71.</span></li>
+<li><strong>Impact of heart failure with normal ejection fraction on the occurrence of ischaemic stroke in patients with atrial fibrillation</strong><span>Jang SJ, Kim MS, Park HJ, <b>Han S</b>, Kang DH, Song JK, Park SW, Park SJ, Kim JJ. Heart. 2013;99(1):17–21.</span></li>
+<li><strong>Differential Prognostic Effect of Intravascular Ultrasound Use According to Implanted Stent Length</strong><span>Ahn JM, <b>Han S</b>, Park YK, …, Park SW, Park SJ. American Journal of Cardiology. 2013;111(6):829–35.</span></li>
+<li><strong>Aortopathy and bicuspid aortic value: haemodynamic burden is main contributor to aortic dilatation</strong><span>Kim YG, Sun BJ, Park GM, <b>Han S</b>, Kim DH, Song JM, Kang DH, Song JK. Heart. 2012;98(24):1822–27.</span></li>
+<li><strong>Cerebral Blood Flow as a Marker for Recovery of Left Ventricular Systolic Dysfunction in Patients With Idiopathic Dilated Cardiomyopathy</strong><span>Kim MS, Kim JS, Kim YR, <b>Han S</b>, Kim DH, Song JM, Kang DH, Song JK, Park SW, Park SJ, Kim JJ. Journal of Cardiac Failure. 2012;18(7):549–555.</span></li>
+<li><strong>Randomized trial of optimal treatment strategies for in-stent restenosis after drug-eluting stent implantation</strong><span>Song HG, Park DW, Kim YH, …, <b>Han S</b>, …, Nah DY, Park SJ. Journal of the American College of Cardiology. 2012;59(12):1093–100.</span></li>
+<li><strong>Influence of diabetes mellitus on long-term (five-year) outcomes of drug-eluting stents and coronary artery bypass grafting for multivessel coronary revascularization</strong><span>Kim YG, Park DW, Lee WS, …, <b>Han S</b>, …, Lee JW, Park SJ. American Journal of Cardiology. 2012;109(11):1548–57.</span></li>
+<li><strong>Comparative long-term efficacy and safety of drug-eluting stent versus coronary artery bypass grafting in ostial left main coronary artery disease: Analysis of the MAIN-COMPARE Registry</strong><span>Lee SW, Kim SH, Kim SO, <b>Han S</b>, Kim YH, Park DW, Kang SJ, Lee CW, Park SW, Park SJ. Catheterization and Cardiovascular Interventions. 2012;80(2):206–12.</span></li>
+</ul></details>
+<details><summary>Glaucoma and ophthalmology <span>(17)</span></summary>
+<ul class="pubs">
+<li><strong>Comparison of Vision-related Quality of Life Between Normal Tension Glaucoma and Primary Open-angle Glaucoma</strong><span>Chun YS, Sung KR, Park CK, Kim HK, Yoo C, Kim YY, Park KH, Kim CY, Choi KR, Lee KW, <b>Han S</b>, Kim CS. Journal of Glaucoma. 2022;31(5):322–328.</span></li>
+<li><strong>Vision-related quality of life according to location of visual field loss in patients with glaucoma</strong><span>Chun YS, Sung KR, Park CK, Kim HK, Yoo C, Kim YY, Park KH, Kim CY, Choi KR, Lee KW, <b>Han S</b>, Kim CS. Acta Ophthalmologica. 2019;97(5):e772–e779.</span></li>
+<li><strong>Factors influencing vision-related quality of life according to glaucoma severity</strong><span>Chun YS, Sung KR, Park CK, Kim HK, Yoo C, Kim YY, Park KH, Kim CY, Choi KR, Lee KW, <b>Han S</b>, Kim CS. Acta Ophthalmologica. 2019;97(2):e216–e224.</span></li>
+<li><strong>Long-Term Changes in Anterior Segment Characteristics of Eyes with Different Primary Angle-Closure Mechanisms</strong><span>Kwon J, Sung KR, <b>Han S</b>. American Journal of Ophthalmology. 2018;191:54–63.</span></li>
+<li><strong>Sub-classification of myopic glaucomatous eyes according to optic disc and peripapillary features</strong><span><b>Han S</b>, Sung KR, Park J, Yoon JY, Shin JW. PLoS One. 2017;12(7):e0181841.</span></li>
+<li><strong>Subclassification of Primary Angle Closure Using Anterior Segment Optical Coherence Tomography and Ultrasound Biomicroscopic Parameters</strong><span>Kwon J, Sung KR, <b>Han S</b>, Moon YJ, Shin JW. Ophthalmology. 2017;124(7):1039–1047.</span></li>
+<li><strong>Circadian Patterns of Intraocular Pressure Fluctuation among Normal-Tension Glaucoma Optic Disc Phenotypes</strong><span>Moon Y, Kwon J, Jeong DW, Lee JY, Lee JR, <b>Han S</b>, Kook MS. PLoS One. 2016;11(12):e0168030.</span></li>
+<li><strong>Vision-related Quality of Life in Korean Glaucoma Patients</strong><span>Sung KR, Chun YS, Park CK, Kim HK, Yoo C, Kim YY, Park KH, Kim CY, Choi KR, Lee KW, <b>Han S</b>, Kim CS. Journal of Glaucoma. 2017;26(2):159–165.</span></li>
+<li><strong>Progression of primary open angle glaucoma in asymmetrically myopic eyes</strong><span>Song MK, Sung KR, <b>Han S</b>, Lee JE, Yoon JY, Park JM, Lee JY. Graefe’s Archive for Clinical and Experimental Ophthalmology. 2016;254(7):1331–7.</span></li>
+<li><strong>Relationship Between Nocturnal Intraocular Pressure Elevation and Diurnal Intraocular Pressure Level in Normal-Tension Glaucoma Patients</strong><span>Moon Y, Lee JY, Jeong DW, Kim S, <b>Han S</b>, Kook MS. Investigative Ophthalmology &amp; Visual Science. 2015;56(9):5271–9.</span></li>
+<li><strong>Effect of myopia on the progression of primary open angle glaucoma</strong><span>Lee JY, Sung KR, <b>Han S</b>, Na JH. Investigative Ophthalmology &amp; Visual Science. 2015;56(3):1775–81.</span></li>
+<li><strong>Outcomes of laser peripheral iridotomy in angle closure subgroups according to anterior segment optical coherence tomography parameters</strong><span><b>Han S</b>, Sung K, Lee KS, Hong JW. Investigative Ophthalmology &amp; Visual Science. 2014;55(10):6795–801.</span></li>
+<li><strong>Comparison of anterior segment parameters between the acute primary angle closure eye and the fellow eye</strong><span>Lee JR, Sung KR, <b>Han S</b>. Investigative Ophthalmology &amp; Visual Science. 2014;55(6):3646–50.</span></li>
+<li><strong>Circadian pattern of intraocular pressure fluctuations in young myopic eyes with open-angle glaucoma</strong><span>Jeong DW, Kook MS, Lee KS, Lee JR, <b>Han S</b>. Investigative Ophthalmology &amp; Visual Science. 2014;55(4):2148–56.</span></li>
+<li><strong>Relationship Between 24 Hour Mean Ocular Perfusion Pressure Fluctuation and Rate of Paracentral Visual Field Progression in Normal-Tension Glaucoma</strong><span>Choi J, Lee JR, Lee Y, Lee KS, Na JH, <b>Han S</b>, Kook MS. Investigative Ophthalmology &amp; Visual Science. 2013;54(9):6150–6157.</span></li>
+<li><strong>Ocular pulse amplitude as a dynamic parameter and its relationship with 24-h intraocular pressure and blood pressure in glaucoma</strong><span>Kim YJ, Lee KS, Lee JR, Na JH, Choi J, <b>Han S</b>, Kook MS. Experimental Eye Research. 2013;115:65–72.</span></li>
+<li><strong>Circadian (24-hour) pattern of intraocular pressure and visual field damage in eyes with normal-tension glaucoma</strong><span>Lee YR, Kook MS, Joe SG, Na JH, <b>Han S</b>, Kim S, Shin CJ. Investigative Ophthalmology &amp; Visual Science. 2012;53(2):881–7.</span></li>
+</ul></details>
+<details><summary>Gastroenterology and endoscopy <span>(19)</span></summary>
+<ul class="pubs">
+<li><strong>Efficacy and Safety of Fully Covered Self-Expanding Metal Stents for Malignant Esophageal Obstruction</strong><span>So H, Ahn JY, <b>Han S</b>, Jung K, Na HK, Lee JH, Jeong KW, Kim DH, Choi KD, Song HJ, Lee GH, Jung HY. Digestive Diseases and Sciences. 2018;63(1):234–241.</span></li>
+<li><strong>Efficacy of Precut Endoscopic Mucosal Resection for Treatment of Rectal Neuroendocrine Tumors</strong><span>So H, Yoo SH, <b>Han S</b>, Kim GU, Seo M, Hwang SW, Yang DH, Byeon JS. Clinical Endoscopy. 2017;50(6):585–591.</span></li>
+<li><strong>Risk Factors for an Iatrogenic Mallory-Weiss Tear Requiring Bleeding Control during a Screening Upper Endoscopy</strong><span>Na S, Ahn JY, Jung KW, Lee JH, Kim DH, Choi KD, Song HJ, Lee GH, Jung HY, <b>Han S</b>. Gastroenterology Research and Practice. 2017.</span></li>
+<li><strong>Clinical Characteristics and Outcomes of Gastric Cancer Patients Aged over 80 Years: A Retrospective Case-Control Study</strong><span>Park HJ, Ahn JY, Jung HY, Lee JH, Jung KW, Kim DH, Choi KD, Song HJ, Lee GH, Kim JH, <b>Han S</b>. PLoS One. 2016;11(12):e0167615.</span></li>
+<li><strong>Long-term outcomes of covered self-expandable metal stents for treating benign biliary strictures</strong><span>Park JS, Lee SS, Song TJ, Park DH, Seo DW, Lee SK, <b>Han S</b>, Kim MH. Endoscopy. 2016;48(5):447.</span></li>
+<li><strong>Metabolic factors affect the occurrence of colorectal neoplasm on surveillance colonoscopies</strong><span>So H, <b>Han S</b>, Park HW, …, Yang SK, Byeon JS. Journal of Gastroenterology and Hepatology. 2016;31(7):1273–9.</span></li>
+<li><strong>Author’s Reply</strong><span>So H, <b>Han S</b>, Yang DH. Intestinal Research. 2015;13(4):364.</span></li>
+<li><strong>Risk factors and correlations of immediate, early delayed, and late delayed bleeding associated with endoscopic resection for gastric neoplasms</strong><span>Park SE, Kim DH, Jung HY, Lim H, Ahn JY, Choi KS, Lee JH, Choi KD, Song HJ, Lee GH, Kim JH, <b>Han S</b>. Surgical Endoscopy. 2016;30(2):625–32.</span></li>
+<li><strong>Patient descriptions of rectal effluents may help to predict the quality of bowel preparation with photographic examples</strong><span>So H, Boo SJ, Seo H, …, <b>Han S*</b>, Yang DH*. Intestinal Research. 2015;13(2).</span></li>
+<li><strong>Probability of High-Risk Colorectal Neoplasm Recurrence Based on the Results of Two Previous Colonoscopies</strong><span>Park HW†, <b>Han S†</b>, Lee JY, Chang HS, Choe J, Choi Y, So H, Yang DH, Myung SJ, Yang SK, Kim JH, Byeon JS. Digestive Diseases and Sciences. 2015;60(1):226–33.</span></li>
+<li><strong>Endoscopic surveillance can increase the chance of resectability and endoscopic treatment in gastric cancer</strong><span>Ahn JY, Nam SH, Jung HY, Choi JY, Lee JH, Choi KS, Kim DH, Choi KD, Song HJ, Lee GH, Kim JH, <b>Han S</b>. Hepato-gastroenterology. 2014;61(133):1465–71.</span></li>
+<li><strong>Neoplasms arising in large gastric hyperplastic polyps: endoscopic and pathologic features</strong><span>Ahn JY, Son DH, Choi KD, …, <b>Han S</b>, Park YS. Gastrointestinal Endoscopy. 2014;80(6):1005–13.e2.</span></li>
+<li><strong>Colonic mucosal immune activity in irritable bowel syndrome: comparison with healthy controls and patients with ulcerative colitis</strong><span>Ahn JY, Lee KH, Choi CH, Kim JW, Lee HW, Kim JW, Kim MK, Kwon GY, <b>Han S</b>, Kim SE, Kim SM, Chang SK. Digestive Diseases and Sciences. 2014;59(5):1001–11.</span></li>
+<li><strong>Clinical outcomes of endoscopic and surgical management for postoperative upper gastrointestinal leakage</strong><span>Lee S, Ahn JY, Jung HY, …, Kim BS, <b>Han S</b>. Surgical Endoscopy. 2013;27(11):4232–4240.</span></li>
+<li><strong>Clinical outcomes of argon plasma coagulation for the treatment of gastric neoplasm</strong><span>Ahn JY, Choi KD, Na HK, …, Kim JH, <b>Han S</b>. Surgical Endoscopy. 2013;27(9):3146–52.</span></li>
+<li><strong>Seroconversion Rates of Helicobacter pylori Infection in Korean Adults</strong><span>Jung JH, Choi KD, <b>Han S</b>, …, Bae SE, Kim JH. Helicobacter. 2013;18(4):299–308.</span></li>
+<li><strong>Proper preparation to reduce endoscopic reexamination due to food residue after distal gastrectomy for gastric cancer</strong><span>Ahn JY, Jung HY, Bae SE, …, Kim JH, <b>Han S</b>. Surgical Endoscopy. 2013;27(3):910–7.</span></li>
+<li><strong>Outcomes of Gastric Adenocarcinoma after Treatment of Esophageal Squamous Carcinoma</strong><span>Ahn JY, Jung HY, Choi JY, Kim MY, Lee JH, Choi KS, Kim DH, Choi KD, Song HJ, Lee GH, Kim JH, <b>Han S</b>. Hepato-gastroenterology. 2013;60(121):107–111.</span></li>
+<li><strong>Risk stratification for advanced proximal colonic neoplasm and individualized endoscopic screening for colorectal cancer by a risk scoring model</strong><span>Park HW, <b>Han S</b>, Lee JS, Chang HS, Lee D, Choe JW, Myung SJ, Yang SK, Kim JH, Byeon JS. Gastrointestinal Endoscopy. 2012;76(4):818–28.</span></li>
+</ul></details>
+<details><summary>Oncology and urology <span>(10)</span></summary>
+<ul class="pubs">
+<li><strong>Maintenance of PARP Inhibitor Rechallenge plus Bevacizumab in Patients with Platinum-Sensitive, Recurrent Ovarian Cancer Previously Treated with a PARP Inhibitor</strong><span>Cho HW, Park JY, Lim MC, Kim BG, <b>Han S</b>, Choi MC, Kim JW, Jeong DH, Seo H, Choi J, Pujade-Lauraine E, Lee JY. Clinical Cancer Research. 2026;32(13):2537–2545.</span></li>
+<li><strong>Analysis of trend in the role of national and regional hubs in prostatectomy after prostate cancer diagnosis in the past 5 years: A nationwide population-based study</strong><span>Kim SC†, <b>Han S†</b>, Yoon JH, Park S, Moon KH, Cheon SH, Park GM, Kwon T. Investigative and Clinical Urology. 2024;65(2):124–131.</span></li>
+<li><strong>Risk Prediction Model for Disease-Free Survival in Women with Early-Stage Cervical Cancers following Postoperative (Chemo)Radiotherapy</strong><span>Je HU†, <b>Han S†</b>, Kim YS, …, Choi JH, Kim JY. Tumori Journal. 2018;104(2):105–110.</span></li>
+<li><strong>Incidence of venous thromboembolism and the role of D-dimer as predictive marker in patients with advanced gastric cancer receiving chemotherapy: A prospective study</strong><span>Park K, Ryoo BY, Ryu MH, Park SR, Kang MJ, Kim JH, <b>Han S</b>, Kang YK. World Journal of Gastrointestinal Oncology. 2017;9(4):176–183.</span></li>
+<li><strong>Changes in Weight and Metabolic Syndrome Are Associated with Prostate Growth Rate Over a 5-Year Period: Reply</strong><span>Kyung YS, You D, Jeong IG, <b>Han S</b>, Kim HK, Kim CS. Urology. 2016. Online ahead of print.</span></li>
+<li><strong>Changes in Weight and Metabolic Syndrome Are Associated With Prostate Growth Rate Over a 5-Year Period</strong><span>Kyung YS, You D, Jeong IG, <b>Han S</b>, Kim HK, Kim CS. Urology. 2017;103:185–190.</span></li>
+<li><strong>A nomogram predicting the risks of distant metastasis following postoperative radiotherapy for uterine cervical carcinoma: A Korean radiation oncology group study (KROG 12-08)</strong><span>Je HU†, <b>Han S†</b>, Kim YS, …, Park SY, Kim JY. Radiotherapy and Oncology. 2014;111(3):437–41.</span></li>
+<li><strong>Individualized prediction of overall survival following postoperative radiotherapy in patients with early-stage cervical cancer: a Korean Radiation Oncology Group study</strong><span>Lee HJ†, <b>Han S†</b>, Kim YS, …, Park SY, Kim JY. International Journal of Radiation Oncology, Biology, Physics. 2013;87(4):659–664.</span></li>
+<li><strong>Epstein-Barr Virus-Encoded BARF1 Promotes Proliferation of Gastric Carcinoma Cells through Regulation of NF-κB</strong><span>Chang MS, Kim DH, Roh JK, Middeldorp JM, Kim YS, Kim S, <b>Han S</b>, Kim CW, Lee BL, Kim WH, Woo JH. Journal of Virology. 2013;87(19):10515–23.</span></li>
+<li><strong>Long-term Outcomes of Concomitant Chemoradiotherapy Incorporating High-dose-rate Brachytherapy to Treat Locally Advanced Cervical Cancer</strong><span>Lee HJ, Kim YS, Shin SS, Nam JH, Kim YT, <b>Han S</b>, Choi EK. Tumori Journal. 2012;98(5):615–21.</span></li>
+</ul></details>
+<details><summary>Other clinical and population health research <span>(21)</span></summary>
+<ul class="pubs">
+<li><strong>Neurodevelopmental delays in children born after medically assisted reproduction: a national population cohort study</strong><span>Choe SA, Gwak E, Lee J, Byeon JH, Shin JY, <b>Han S</b>, Kim JH. Journal of Neurodevelopmental Disorders. 2025;17(1):70.</span></li>
+<li><strong>Development and validation of an interpretable model for predicting sepsis mortality across care settings</strong><span>Lee YS†, <b>Han S†</b>, Lee YE, Cho J, Choi YK, Yoon SY, Oh DK, Lee SY, Park MH, Lim CM, Moon JY. Scientific Reports. 2024;14(1):13637.</span></li>
+<li><strong>Effectiveness and Safety of COVID-19 Vaccination During Preconceptional and Preclinical Pregnancy Period: A National Population Study</strong><span>Gwak E, Kim T, Shin JY, Choi NK, <b>Han S</b>, Lee JY, Choe YJ, Choe SA. Journal of Korean Medical Science. 2023;38(41):e314.</span></li>
+<li><strong>Testosterone is associated with abdominal body composition derived from computed tomography: a large cross-sectional study</strong><span><b>Han S</b>, Jeon YJ, Lee TY, Park GM, Park S, Kim SC. Scientific Reports. 2022;12(1):22528.</span></li>
+<li><strong>Plasma Proteomic Signature of Cellular Senescence and Markers of Biological Aging Among Postmenopausal Women</strong><span>Shin JW, Lee E, <b>Han S</b>, Choe SA, Jeon OH. Rejuvenation Research. 2022;25(3):141–148.</span></li>
+<li><strong>Differences in Abdominal Body Composition according to Glycemic Status: An Inverse Probability Treatment Weighting Analysis</strong><span><b>Han S</b>, Jeon YJ, Park GM, Lee TY, Kang BJ. Endocrinology and Metabolism. 2021;36(4):855–864.</span></li>
+<li><strong>Ca2+-permeable TRPV1 pain receptor knockout rescues memory deficits and reduces amyloid-β and tau in a mouse model of Alzheimer’s disease</strong><span>Kim J, Lee S, Kim J, Ham S, Park JHY, <b>Han S</b>, Jung YK, Shim I, Han JS, Lee KW, Kim J. Human Molecular Genetics. 2020;29(2):228–237.</span></li>
+<li><strong>Different cutoff values of methacholine bronchial provocation test depending on age in children with asthma</strong><span>Lee E, Kim YH, <b>Han S</b>, Yang SI, Jung YH, Seo JH, Kim HB, Lee SY, Kwon JW, Hong SJ. World Journal of Pediatrics. 2017;13(5):439–445.</span></li>
+<li><strong>Voice Changes in Elderly Adults: Prevalence and the Effect of Social, Behavioral, and Health Status on Voice Quality</strong><span>Ryu CH, <b>Han S</b>, Lee MS, Kim SY, Nam SY, Roh JL, Ryu J, Jung YS, Choi SH. Journal of the American Geriatrics Society. 2015;63(8):1608–14.</span></li>
+<li><strong>Interpreting CD56+ and CD163+ infiltrates in early versus late renal transplant biopsies</strong><span>Shin S, Kim YH, Cho YM, Park Y, <b>Han S</b>, Choi BH, Choi JY, Han DJ. American Journal of Nephrology. 2015;41(4–5):362–9.</span></li>
+<li><strong>Long-term Effects of Delayed Graft Function on Pancreas Graft Survival After Pancreas Transplantation</strong><span>Shin S, Han DJ, Kim YH, <b>Han S</b>, Choi BH, Jung JH, Cho HK. Transplantation. 2014;98(12):1316–22.</span></li>
+<li><strong>Association of pial venous reflux with hemorrhage or edema in dural arteriovenous fistula</strong><span>Zhao LB, Suh DC, Lee DG, Kim SJ, Kim JK, <b>Han S</b>, Lee DH, Kim JS. Neurology. 2014;82(21):1897–904.</span></li>
+<li><strong>Alterations of mean diffusivity in brain white matter and deep gray matter in Parkinson’s disease</strong><span>Kim HJ, Kim SJ, Kim HS, Choi CG, Kim N, <b>Han S</b>, Jang EH, Chung SJ, Lee CS. Neuroscience Letters. 2013;550:64–8.</span></li>
+<li><strong>Blood Biomarkers (MMP-7 and SP-A), Predictors of Outcome in Idiopathic Pulmonary Fibrosis</strong><span>Song JW, Do KH, Jang SJ, Colby T, <b>Han S</b>, Kim DS. CHEST. 2013;143(5):1422–9.</span></li>
+<li><strong>The analgesic efficacy of transversus abdominis plane blocks in ileostomy takedowns: a retrospective analysis</strong><span>Amlong CA, Schroeder KM, Andrei AC, <b>Han S</b>, Donnelly MJ. Journal of Clinical Anesthesia. 2012;24(5):373–7.</span></li>
+<li><strong>The perioperative effect of increased body mass index on peripheral nerve blockade: an analysis of 528 ultrasound guided interscalene blocks</strong><span>Schroeder K, Andrei AC, Furlong MJ, Donnelly MJ, <b>Han S</b>, Becker AM. Revista Brasileira de Anestesiologia. 2012;62(1):28–38.</span></li>
+<li><strong>Epidural anesthesia as a novel anesthetic technique for anterior lumbar interbody fusion</strong><span>Schroeder KM, Zahed C, Andrei AC, <b>Han S</b>, Ford MP, Zdeblick TA. Journal of Clinical Anesthesia. 2011;23(7):521–6.</span></li>
+<li><strong>Fiberoptic-guided tracheal tube placement through the air-Q® Intubating Laryngeal Airway: a performance study in a manikin</strong><span>Galgon RE, Schroeder KM, Schmidt CS, Matioc AA, <b>Han S</b>, Andrei AC, Joffe AM. Journal of Anesthesia. 2011;25(5):721–6.</span></li>
+<li><strong>The air-Q Intubating Laryngeal Airway versus the LMA-ProsealTM: A Prospective, Randomized Trial of Airway Seal Pressure</strong><span>Galgon RE, Schroeder KM, <b>Han S</b>, Andrei A, Joffe AM. Anaesthesia. 2011;66(12):1093–100.</span></li>
+<li><strong>A comparison of SNAP II and bispectral index monitoring in patients undergoing sedation</strong><span>Springman SR, Andrei AC, Willmann K, Rusy DA, Warren ME, <b>Han S</b>, Lee M. Anaesthesia. 2010;65(8):815–9.</span></li>
+<li><strong>Landscape planning for agricultural nonpoint source pollution reduction III: assessing phosphorus and sediment reduction potential</strong><span>Diebel MW, Maxted JT, Robertson DM, <b>Han S</b>, Vander Zanden MJ. Environmental Management. 2009;43(1):69–83.</span></li>
+</ul></details>
+<h3 class="big">Book</h3><p>Chang Y, Choi S, <b>Han S</b>. R Computing. KNOU Press; 2020.</p>
+</div></div></section>
 
-  <footer id="contact">
-    <div class="wrap">Email: <a href="mailto:gdhong@example.com">gdhong@example.com</a> · © 2026 홍길동</div>
-  </footer>
+<section id="career"><div class="wrap"><h2>Career</h2><div class="body">
+<h3>Appointments</h3>
+<dl>
+<div><dt>2025–present</dt><dd>Professor<span>Department of Biostatistics, Korea University</span></dd></div>
+<div><dt>2021–2025</dt><dd>Associate Professor<span>Department of Biostatistics, Korea University</span></dd></div>
+<div><dt>2020–2021</dt><dd>Associate Professor<span>Department of Applied Statistics, Gachon University</span></dd></div>
+<div><dt>2015–2020</dt><dd>Assistant Professor<span>Department of Applied Statistics, Gachon University</span></dd></div>
+<div><dt>2010–2015</dt><dd>Research Specialist<span>Department of Clinical Epidemiology and Biostatistics, Asan Medical Center, Seoul</span></dd></div>
+<div><dt>2010</dt><dd>Postdoctoral Researcher<span>Department of Medical Epidemiology and Biostatistics, Karolinska Institutet, Sweden</span></dd></div>
+</dl>
+<h3>Education</h3>
+<dl>
+<div><dt>2010</dt><dd>Ph.D. in Statistics<span>University of Wisconsin–Madison, USA</span></dd></div>
+<div><dt>2005</dt><dd>M.S. in Statistics<span>University of Wisconsin–Madison, USA</span></dd></div>
+<div><dt>2003</dt><dd>B.S. in Statistics<span>Korea University, Seoul</span></dd></div>
+</dl>
+<h3>Awards</h3>
+<dl>
+<div><dt>2024, 2025, 2026</dt><dd>BRIC <span lang="ko" style="display:inline;color:inherit;font-size:inherit">“한국을 빛낸 사람들”</span></dd></div>
+<div><dt>2010</dt><dd>Sylvan B. Green Student Paper Award<span>Society for Clinical Trials, USA</span></dd></div>
+<div><dt>2010</dt><dd>Student Paper Award<span>International Society for Clinical Biostatistics, France</span></dd></div>
+</dl>
+</div></div></section>
 
-  <script>
-    const btn = document.getElementById("theme");
-    btn.addEventListener("click", () => {
-      const dark = document.documentElement.dataset.theme === "dark";
-      document.documentElement.dataset.theme = dark ? "light" : "dark";
-      btn.textContent = dark ? "다크 모드" : "라이트 모드";
-    });
-  </script>
+<section id="grants"><div class="wrap"><h2>Grants</h2><div class="body">
+<dl>
+<div><dt>2022–2025</dt><dd>Performance measure of calibration and goodness of fit in the competing risks survival model<span>Principal Investigator, National Research Foundation of Korea</span></dd></div>
+<div><dt>2022–2024</dt><dd>Development of statistical method for real world data application using the multistate survival model<span>Principal Investigator, Korea Health Industry Development Institute</span></dd></div>
+<div><dt>2021–2024</dt><dd>Multiple imputation method for missing failure causes in the competing risks survival data analysis<span>Principal Investigator, Korea University</span></dd></div>
+<div><dt>2021–2023</dt><dd>Prediction model development and validation using serum hepatitis B virus DNA for chronic hepatitis B patients<span>Co-Principal Investigator, National Cancer Center, Korea</span></dd></div>
+<div><dt>2021–2022</dt><dd>Prediction model development and validation using deep neural network model<span>Principal Investigator, Korea University</span></dd></div>
+<div><dt>2017–2020</dt><dd>Prediction model building and serial testing for doubly censored data<span>Principal Investigator, National Research Foundation of Korea</span></dd></div>
+</dl>
+</div></div></section>
+
+<section id="service"><div class="wrap"><h2>Professional service</h2><div class="body">
+<h3>Editorial</h3>
+<dl>
+<div><dt>2026–present</dt><dd>Editor-in-Chief<span>Journal of Health Informatics and Statistics</span></dd></div>
+<div><dt>2015–present</dt><dd>Statistical Reviewer<span>Communications for Statistical Applications and Methods; The Korean Journal of Applied Statistics</span></dd></div>
+</dl>
+<h3>Societies and advisory roles</h3>
+<dl>
+<div><dt>2025–present</dt><dd>General Affairs Director<span>Korean Society of Health Information and Health Statistics</span></dd></div>
+<div><dt>2025–present</dt><dd>Advisory Member, Patient Safety Advisory Group<span>Korea Institute for Healthcare Accreditation</span></dd></div>
+<div><dt>2025–present</dt><dd>Advisory Member, Statistical Advisory Group<span>National Health Insurance Service</span></dd></div>
+<div><dt>2023–present</dt><dd>Advisory Member, Health Technology Reassessment<span>National Evidence-based Healthcare Collaborating Agency</span></dd></div>
+</dl>
+</div></div></section>
+
+<section id="teaching"><div class="wrap"><h2>Teaching and supervision</h2><div class="body">
+<h3>Graduate courses</h3>
+<dl>
+<div><dt>Korea University</dt><dd>Bayesian Data Analysis, Mathematical Statistics I and II, Categorical Data Analysis, Survival Analysis</dd></div>
+<div><dt>Gachon University</dt><dd>Longitudinal Data Analysis, Survival Analysis, Advanced Multivariate Data Analysis, Statistical Computing, Data Mining, Generalized Linear Models</dd></div>
+</dl>
+<h3>Students</h3>
+<p>I supervise master’s and doctoral students in the Department of Biostatistics and the Department of Public Health Statistics.</p>
+<dl>
+<div><dt>Doctoral</dt><dd>1 graduate, expected February 2027<span>Next position: Postdoctoral Researcher, Department of Applied Mathematics and Statistics, SUNY Korea (Songdo)</span></dd></div>
+<div><dt>Master’s</dt><dd>24 graduates<span>Total through February 2027, including expected graduates</span></dd></div>
+</dl>
+</div></div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+<h2>Contact</h2>
+<address>
+<p>Department of Biostatistics, Korea University College of Medicine<br>73 Goryeodae-ro, Seongbuk-gu, Seoul 02850, Republic of Korea</p>
+<p><a href="mailto:hanseungbong@gmail.com">hanseungbong@gmail.com</a></p>
+</address>
+<p class="note">Last updated December 2026</p>
+</div></footer>
 </body>
 </html>
