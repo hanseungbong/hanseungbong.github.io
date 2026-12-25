@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seungbong Han | HanLab KUBiostat</title>
+<title>Seungbong Han | Han Lab at KU Biostatistics</title>
 <meta name="description" content="Seungbong Han, Ph.D., Professor of Biostatistics, Korea University College of Medicine. Survival analysis, causal inference, and clinical prediction models.">
 <style>
 :root{--ink:#1d2129;--soft:#59606c;--line:#dcdfe4;--accent:#8b1230;--tint:#f5f6f8}
@@ -15,7 +15,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}
 nav .wrap{display:flex;gap:22px;align-items:center;min-height:54px;overflow-x:auto;white-space:nowrap}
-nav a{color:var(--soft);text-decoration:none;font-size:.94rem;padding:8px 0}
+nav a{color:var(--soft);text-decoration:none;font-size:.94rem;font-weight:650;padding:8px 0}
 nav a:hover{color:var(--accent)}
 nav .brand{color:var(--ink);font-weight:700;margin-right:auto}
 .hero{padding-top:72px;padding-bottom:72px}
@@ -62,12 +62,37 @@ footer p{margin:0 0 8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav{display:none}}
+
+/* Visitor Statistics dashboard */
+#visitors{background:var(--tint);border-top:1px solid var(--line)}
+.dash-sub{color:var(--soft);margin:0 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi,.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.kpi .lab{color:var(--soft);font-size:.9rem}
+.kpi .num{font-size:2rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi .hint{color:var(--soft);font-size:.82rem}
+.cards{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+.card h3{margin:0 0 2px;font-size:1rem}
+.card .cap{color:var(--soft);font-size:.86rem;margin:0 0 10px}
+#weekly-chart{position:relative}
+#weekly-chart svg{display:block;width:100%;height:auto;overflow:visible}
+#weekly-chart .tip{position:absolute;pointer-events:none;background:#1d2129;color:#fff;font-size:.82rem;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+.card details{margin-top:8px;font-size:.88rem}
+.card summary{cursor:pointer;color:var(--soft)}
+.card table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+.card th,.card td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.card td:last-child,.card th:last-child{text-align:right}
+.map-box{min-height:180px;display:flex;align-items:center;justify-content:center}
+.map-box img,.map-box iframe{max-width:100%;height:auto}
+.empty{color:var(--soft);font-size:.9rem;text-align:center;margin:0}
+.dash-foot{color:var(--soft);font-size:.82rem;margin-top:14px}
+@media(max-width:760px){.kpis{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.kpi .num{font-size:1.7rem}}
 </style>
 </head>
 <body>
 <nav aria-label="Main"><div class="wrap">
-<a class="brand" href="#top">HanLab KUBiostat</a>
-<a href="#research">Research</a><a href="#publications">Publications</a><a href="#career">Career</a><a href="#grants">Grants</a><a href="#service">Service</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a>
+<a class="brand" href="#top">Han Lab at KU Biostatistics</a>
+<a href="#research">Research</a><a href="#publications">Publications</a><a href="#career">Career</a><a href="#grants">Grants</a><a href="#service">Service</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a><a href="#visitors">Visitors</a>
 </div></nav>
 
 <main id="top">
@@ -94,7 +119,7 @@ footer p{margin:0 0 8px}
 </div></div></section>
 
 <section id="publications"><div class="wrap"><h2>Publications</h2><div class="body">
-<p class="note">All 192 publications in my CV as of December 2026. * corresponding or co-corresponding author; † joint first author. Long author lists are shortened with an ellipsis.</p>
+<p class="note">All 192 publications as of December 2026. * Corresponding or co-corresponding author; † joint first author. Long author lists are abbreviated with an ellipsis (…).</p>
 <h3 class="big" id="methodological">Methodological papers (16)</h3>
 <h4>Prediction models and their evaluation</h4>
 <ul class="pubs">
@@ -401,5 +426,86 @@ footer p{margin:0 0 8px}
 </address>
 <p class="note">Last updated December 2026</p>
 </div></footer>
+
+<section id="visitors" aria-labelledby="visitors-h"><div class="wrap"><h2 id="visitors-h">Visitor Statistics</h2><div class="body">
+<p class="dash-sub">Visits to this homepage, updated every few hours.</p>
+<div class="kpis">
+<div class="kpi"><div class="lab">Total Visitors</div><div class="num" id="kpi-total">&ndash;</div><div class="hint">Since tracking began</div></div>
+<div class="kpi"><div class="lab">Last 7 Days</div><div class="num" id="kpi-week">&ndash;</div><div class="hint">Visitors</div></div>
+<div class="kpi"><div class="lab">Last 30 Days</div><div class="num" id="kpi-month">&ndash;</div><div class="hint">Visitors</div></div>
+</div>
+<div class="cards">
+<div class="card">
+<h3>Weekly Visitors</h3>
+<p class="cap">Last 12 weeks (Monday&ndash;Sunday); the last bar is the current week to date</p>
+<div id="weekly-chart"><p class="empty">Loading&hellip;</p></div>
+<details id="weekly-details" hidden><summary>Show table</summary><table><thead><tr><th scope="col">Week</th><th scope="col">Visitors</th></tr></thead><tbody id="weekly-table"></tbody></table></details>
+</div>
+<div class="card">
+<h3>Visitors by Country</h3>
+<p class="cap">Locations of all visitors since setup</p>
+<div class="map-box" id="map-box">
+<!-- Visitor map: Map My Visitors (statistics: https://mapmyvisitors.com/web/1ca85) -->
+<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=slVD5fCys-lxj9Ysagv3i4XVHx0AgLLbcSWYPsRzETE&cl=ffffff&w=a"></script>
+</div>
+</div>
+</div>
+<p class="dash-foot">Visitor counts by GoatCounter (no cookies, no personal data); map by Map My Visitors.</p>
+</div></div></section>
+
+
+<!-- GoatCounter: counts visits. Requires a GoatCounter account with the code below. -->
+<script data-goatcounter="https://hanseungbong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var GC='https://hanseungbong.goatcounter.com'; // GoatCounter site code: hanseungbong
+  function num(j){return parseInt(String(j.count||'').replace(/[^0-9]/g,''),10)||0;}
+  function get(q){return fetch(GC+'/counter/TOTAL.json'+(q?'?'+q:''),{mode:'cors'}).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(num);}
+  function fmt(n){return n.toLocaleString('en-US');}
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function set(id,v){document.getElementById(id).textContent=v;}
+  get('').then(function(n){set('kpi-total',fmt(n));}).catch(function(){});
+  get('start=week').then(function(n){set('kpi-week',fmt(n));}).catch(function(){});
+  get('start=month').then(function(n){set('kpi-month',fmt(n));}).catch(function(){});
+  var today=new Date(); today.setHours(0,0,0,0);
+  var mon=new Date(today); mon.setDate(today.getDate()-((today.getDay()+6)%7));
+  var weeks=[];
+  for(var i=11;i>=0;i--){var a=new Date(mon);a.setDate(mon.getDate()-7*i);var b=new Date(a);b.setDate(a.getDate()+6);if(b>today)b=new Date(today);weeks.push({a:a,b:b,cur:i===0});}
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function lab(d){return M[d.getMonth()]+' '+d.getDate();}
+  Promise.all(weeks.map(function(w){return get('start='+iso(w.a)+'&end='+iso(w.b));})).then(function(v){
+    weeks.forEach(function(w,i){w.n=v[i];}); draw(weeks);
+  }).catch(function(){
+    document.getElementById('weekly-chart').innerHTML='<p class="empty">Statistics are not available yet.</p>';
+  });
+  function draw(ws){
+    var W=560,H=230,L=40,R=8,T=22,B=34,pw=W-L-R,ph=H-T-B;
+    var mx=Math.max.apply(null,ws.map(function(w){return w.n;}));
+    var step=Math.pow(10,Math.floor(Math.log10(Math.max(mx,1))));var top=Math.ceil(Math.max(mx,1)/step)*step;if(top/step<=2&&step>1){step/=2;}
+    var tick=top>=8?Math.ceil(top/4):1; top=Math.max(tick*4,top); top=Math.ceil(top/tick)*tick;
+    var band=pw/ws.length,bw=Math.min(24,band-6),y=function(n){return T+ph-ph*n/top;};
+    var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weekly visitors, last 12 weeks">';
+    for(var t=0;t<=top;t+=tick){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="#e4e7eb"/><text x="'+(L-8)+'" y="'+(y(t)+4)+'" text-anchor="end" font-size="11" fill="#59606c">'+fmt(t)+'</text>';}
+    g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#9aa1ac"/>';
+    ws.forEach(function(w,i){
+      var cx=L+band*i+band/2,x=cx-bw/2,h=ph*w.n/top,yy=y(0)-h,r=Math.min(4,h);
+      if(h>0){g+='<path d="M'+x+' '+y(0)+'V'+(yy+r)+'Q'+x+' '+yy+' '+(x+r)+' '+yy+'H'+(x+bw-r)+'Q'+(x+bw)+' '+yy+' '+(x+bw)+' '+(yy+r)+'V'+y(0)+'Z" fill="#8b1230"'+(w.cur?' fill-opacity=".55"':'')+'/>';}
+      if(i===ws.length-1||w.n===mx){g+='<text x="'+cx+'" y="'+(yy-6)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#1d2129">'+fmt(w.n)+'</text>';}
+      if((ws.length-1-i)%2===0){g+='<text x="'+cx+'" y="'+(H-12)+'" text-anchor="middle" font-size="12" fill="#59606c">'+(w.cur?'This week':lab(w.a))+'</text>';}
+      g+='<rect class="hit" data-i="'+i+'" x="'+(L+band*i)+'" y="'+T+'" width="'+band+'" height="'+ph+'" fill="transparent" tabindex="0"><title>'+lab(w.a)+'\u2013'+lab(w.b)+': '+fmt(w.n)+' visitors</title></rect>';
+    });
+    g+='</svg><div class="tip" aria-hidden="true"></div>';
+    var box=document.getElementById('weekly-chart'); box.innerHTML=g;
+    var tip=box.querySelector('.tip'),svg=box.querySelector('svg');
+    box.querySelectorAll('.hit').forEach(function(el){
+      function show(){var i=+el.dataset.i,w=ws[i],k=svg.clientWidth/W;tip.textContent=lab(w.a)+'\u2013'+lab(w.b)+(w.cur?' (to date)':'')+': '+fmt(w.n)+' visitors';tip.style.left=((L+band*i+band/2)*k)+'px';tip.style.top=(y(w.n)*k)+'px';tip.style.opacity=1;}
+      el.addEventListener('mouseenter',show);el.addEventListener('focus',show);
+      el.addEventListener('mouseleave',function(){tip.style.opacity=0;});el.addEventListener('blur',function(){tip.style.opacity=0;});
+    });
+    document.getElementById('weekly-details').hidden=false;
+    document.getElementById('weekly-table').innerHTML=ws.map(function(w){return '<tr><td>'+lab(w.a)+'\u2013'+lab(w.b)+(w.cur?' (to date)':'')+'</td><td>'+fmt(w.n)+'</td></tr>';}).join('');
+  }
+})();
+</script>
 </body>
 </html>
